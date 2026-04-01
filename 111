@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>英文並べ替え問題メーカー</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    textarea {
+      width: 100%;
+      height: 120px;
+      margin-bottom: 10px;
+      font-size: 16px;
+    }
+    button {
+      padding: 10px 16px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-right: 10px;
+    }
+    .problem {
+      margin-top: 20px;
+      padding: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      background: #f9f9f9;
+    }
+    .answer {
+      margin-top: 10px;
+      color: green;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>英文並べ替え問題メーカー</h1>
+  <p>英文を1行ずつ入力してください。</p>
+
+  <textarea id="inputText" placeholder="I play soccer after school.
+She likes music."></textarea>
+  <br>
+  <button onclick="generateProblems()">問題を作る</button>
+  <button onclick="toggleAnswers()">答えを表示 / 非表示</button>
+
+  <div id="output"></div>
+
+  <script>
+    function shuffle(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+    }
+
+    function generateProblems() {
+      const input = document.getElementById("inputText").value.trim();
+      const lines = input.split("\n").filter(line => line.trim() !== "");
+      const output = document.getElementById("output");
+      output.innerHTML = "";
+
+      lines.forEach((line, index) => {
+        const words = line.trim().split(/\s+/);
+        const shuffled = shuffle([...words]);
+
+        const problemDiv = document.createElement("div");
+        problemDiv.className = "problem";
+
+        problemDiv.innerHTML = `
+          <strong>問題 ${index + 1}</strong><br>
+          ${shuffled.join(" / ")}
+          <div class="answer">答え: ${line}</div>
+        `;
+
+        output.appendChild(problemDiv);
+      });
+    }
+
+    function toggleAnswers() {
+      const answers = document.querySelectorAll(".answer");
+      answers.forEach(answer => {
+        answer.style.display = answer.style.display === "block" ? "none" : "block";
+      });
+    }
+  </script>
+</body>
+</html>
